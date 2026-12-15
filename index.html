@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartSwap Court — LI.FI × GenLayer × Internet Court</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#24334c;--muted:#93a4bd;--white:#eef4ff;--cyan:#5eead4;--blue:#8bb7ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#162b49 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,sans-serif}
+    main{max-width:1040px;margin:auto;padding:42px 22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .brand{font-size:14px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+    h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.05em;margin:50px 0 14px;max-width:760px}
+    .sub{color:var(--muted);max-width:680px;font-size:17px}.logos{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 36px}
+    .logo{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#0e1727;font-weight:700}
+    .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(145deg,#121e31,#0d1524);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px #0003}
+    h2{font-size:17px;margin:0 0 18px}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:var(--muted)}
+    input,select{width:100%;background:#091222;color:var(--white);border:1px solid #2a3a55;border-radius:10px;padding:12px;font:inherit}
+    .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:0;border-radius:10px;background:var(--cyan);color:#06201e;font-weight:800;padding:13px 18px;cursor:pointer;width:100%;margin-top:8px}
+    button:disabled{opacity:.5;cursor:wait}.muted{color:var(--muted);font-size:12px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#08111f;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:150px;color:#c9d8ef;font:12px/1.5 ui-monospace,monospace}
+    .steps{display:grid;gap:12px}.step{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px}.num{color:var(--cyan);font-weight:900}.step b{display:block}.step span{font-size:12px;color:var(--muted)}
+    footer{margin-top:26px;color:var(--muted);font-size:12px}.notice{border-left:3px solid #e9bd65;padding:10px 13px;background:#241e13;color:#ead8b4;border-radius:5px;font-size:12px;margin-top:16px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}main{padding-top:24px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">SMARTSWAP COURT</div><div class="pill">BUILDERS WORKING GROUP · PROTOTYPE</div></div>
+  <h1>Cross-chain swaps.<br><span style="color:var(--cyan)">Accountable by design.</span></h1>
+  <p class="sub">LI.FI finds the route. GenLayer reviews execution evidence against agreed terms. Internet Court supplies the deal and dispute-resolution framework.</p>
+  <div class="logos"><div class="logo">Internet Court</div><div class="logo">GenLayer</div><div class="logo">LI.FI</div></div>
+  <div class="layout">
+    <section class="panel">
+      <h2>01 / Request a live LI.FI quote</h2>
+      <div class="pair">
+        <div class="field"><label>FROM CHAIN ID</label><input id="fromChain" value="1" /></div>
+        <div class="field"><label>TO CHAIN ID</label><input id="toChain" value="8453" /></div>
+      </div>
+      <div class="pair">
+        <div class="field"><label>FROM TOKEN ADDRESS</label><input id="fromToken" value="0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" /></div>
+        <div class="field"><label>TO TOKEN ADDRESS</label><input id="toToken" value="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" /></div>
+      </div>
+      <div class="field"><label>AMOUNT IN SMALLEST UNITS (1 USDC = 1000000)</label><input id="amount" value="1000000" /></div>
+      <div class="field"><label>WALLET ADDRESS (OPTIONAL FOR QUOTE)</label><input id="wallet" placeholder="0x..." /></div>
+      <button id="quoteBtn">Fetch live quote ↗</button>
+      <p class="muted">Default example: Ethereum USDC → Base USDC. No wallet connection or transaction signing.</p>
+      <div class="result" id="quoteResult">Quote response will appear here.</div>
+    </section>
+    <section class="panel">
+      <h2>02 / Deal → evidence → adjudication</h2>
+      <div class="steps">
+        <div class="step"><div class="num">01</div><div><b>Agree the terms</b><span>Parties define destination token, minimum received amount, and choose GenLayer as judge in advance.</span></div></div>
+        <div class="step"><div class="num">02</div><div><b>Execute with LI.FI</b><span>User reviews and signs the route in their own wallet. This prototype does not execute swaps.</span></div></div>
+        <div class="step"><div class="num">03</div><div><b>Collect status evidence</b><span>Fetch LI.FI transfer status using the transaction hash and source chain.</span></div></div>
+        <div class="step"><div class="num">04</div><div><b>Ask GenLayer to adjudicate</b><span>Submit evidence and agreed terms to the deployed Intelligent Contract in GenLayer Studio.</span></div></div>
+      </div>
+      <div class="notice">Prototype limitation: the verdict is not an automatic refund. Production enforcement requires authenticated evidence plus an escrow/settlement mechanism wired to the Internet Court flow.</div>
+    </section>
+  </div>
+  <footer>Demo scaffold · No private keys · No automatic swaps · Connect a deployed GenLayer contract before presenting a live verdict.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$("quoteBtn").addEventListener("click", async () => {
+  const btn = $("quoteBtn"); btn.disabled = true; btn.textContent = "Fetching quote…";
+  $("quoteResult").textContent = "Requesting live quote from LI.FI…";
+  try {
+    const p = new URLSearchParams({
+      fromChain: $("fromChain").value.trim(),
+      toChain: $("toChain").value.trim(),
+      fromToken: $("fromToken").value.trim(),
+      toToken: $("toToken").value.trim(),
+      fromAmount: $("amount").value.trim()
+    });
+    if ($("wallet").value.trim()) p.set("fromAddress", $("wallet").value.trim());
+    const res = await fetch(`http://127.0.0.1:8000/api/quote?${p}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Quote request failed");
+    $("quoteResult").textContent = JSON.stringify(data.quote, null, 2);
+  } catch (e) {
+    $("quoteResult").textContent = `Error: ${e.message}\n\nStart the backend at http://127.0.0.1:8000.`;
+  } finally { btn.disabled = false; btn.textContent = "Fetch live quote ↗"; }
+});
+</script>
+</body>
+</html>
